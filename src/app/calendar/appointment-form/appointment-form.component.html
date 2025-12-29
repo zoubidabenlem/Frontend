@@ -1,0 +1,123 @@
+<div class="modal fade" [class.show]="isVisible" [style.display]="isVisible ? 'block' : 'none'"
+     tabindex="-1" role="dialog" aria-hidden="true">
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">
+          {{ isEditMode ? 'Edit Appointment' : 'New Appointment' }}
+        </h5>
+        <button type="button" class="btn-close" (click)="closeForm()" aria-label="Close"></button>
+      </div>
+
+      <form [formGroup]="appointmentForm" (ngSubmit)="onSubmit()">
+        <div class="modal-body">
+          <div class="row">
+            <!-- Title -->
+            <div class="col-md-8 mb-3">
+              <label for="title" class="form-label">Title *</label>
+              <input type="text" class="form-control" id="title" formControlName="title"
+                     [class.is-invalid]="appointmentForm.get('title')?.invalid && appointmentForm.get('title')?.touched">
+              <div class="invalid-feedback" *ngIf="appointmentForm.get('title')?.errors?.['required']">
+                Title is required
+              </div>
+            </div>
+
+            <!-- Color -->
+            <div class="col-md-4 mb-3">
+              <label for="colorCode" class="form-label">Color</label>
+              <div class="input-group">
+                <input type="color" class="form-control form-control-color" id="colorCode"
+                       formControlName="colorCode" title="Choose color">
+                <span class="input-group-text"
+                      [style.background-color]="appointmentForm.get('colorCode')?.value">
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <!-- Start Time -->
+            <div class="col-md-6 mb-3">
+              <label for="startTime" class="form-label">Start Time *</label>
+              <input type="datetime-local" class="form-control" id="startTime" formControlName="startTime"
+                     [class.is-invalid]="appointmentForm.get('startTime')?.invalid && appointmentForm.get('startTime')?.touched">
+              <div class="invalid-feedback" *ngIf="appointmentForm.get('startTime')?.errors?.['required']">
+                Start time is required
+              </div>
+            </div>
+
+            <!-- End Time -->
+            <div class="col-md-6 mb-3">
+              <label for="endTime" class="form-label">End Time *</label>
+              <input type="datetime-local" class="form-control" id="endTime" formControlName="endTime"
+                     [class.is-invalid]="appointmentForm.get('endTime')?.invalid && appointmentForm.get('endTime')?.touched">
+              <div class="invalid-feedback" *ngIf="appointmentForm.get('endTime')?.errors?.['required']">
+                End time is required
+              </div>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <div class="mb-3">
+            <label for="description" class="form-label">Description</label>
+            <textarea class="form-control" id="description" rows="3" formControlName="description"
+                      placeholder="Add appointment details..."></textarea>
+          </div>
+
+          <div class="row">
+            <!-- Location -->
+            <div class="col-md-6 mb-3">
+              <label for="location" class="form-label">Location</label>
+              <input type="text" class="form-control" id="location" formControlName="location"
+                     placeholder="Meeting room, address, or online">
+            </div>
+
+            <!-- Type -->
+            <div class="col-md-6 mb-3">
+              <label for="type" class="form-label">Type</label>
+              <select class="form-select" id="type" formControlName="type">
+                <option *ngFor="let type of appointmentTypes" [value]="type">
+                  {{ type | titlecase }}
+                </option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Participants -->
+          <div class="mb-3">
+            <label for="participants" class="form-label">Participants</label>
+            <input type="text" class="form-control" id="participants" formControlName="participants"
+                   placeholder="Enter email addresses separated by commas">
+          </div>
+
+          <!-- Color Options -->
+          <div class="mb-3">
+            <label class="form-label">Quick Color Select</label>
+            <div class="d-flex gap-2">
+              <button *ngFor="let color of colorOptions"
+                      type="button" class="btn btn-sm rounded-circle"
+                      [style.background-color]="color.value"
+                      [style.width]="'30px'"
+                      [style.height]="'30px'"
+                      (click)="appointmentForm.patchValue({colorCode: color.value})"
+                      title="{{color.name}}">
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" (click)="closeForm()">Cancel</button>
+          <button *ngIf="isEditMode" type="button" class="btn btn-danger me-auto"
+                  (click)="onDelete()">Delete</button>
+          <button type="submit" class="btn btn-primary" [disabled]="appointmentForm.invalid">
+            {{ isEditMode ? 'Update' : 'Create' }} Appointment
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Backdrop -->
+<div class="modal-backdrop fade show" *ngIf="isVisible" (click)="closeForm()"></div>

@@ -1,0 +1,35 @@
+.day-cell {
+  min-height: 120px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.day-cell:hover {
+  background-color: #f8f9fa !important;
+}
+
+.day-cell.today {
+  background-color: #e7f3ff !important;
+}
+
+.day-cell.selected {
+  background-color: #d1ecf1 !important;
+}
+
+.appointment {
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.appointment:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.weekday-header {
+  background-color: #f8f9fa;
+  border-bottom: 2px solid #dee2e6;
+}

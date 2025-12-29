@@ -1,0 +1,259 @@
+/* Calendar Container Styles */
+.calendar-container {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  padding: 24px;
+  margin: 20px auto;
+  max-width: 1400px;
+}
+
+/* Calendar Grid Container */
+.calendar-grid {
+  background-color: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 30px;
+}
+
+/* Days Grid - Fix the row layout */
+.days-grid {
+  display: flex;
+  flex-direction: column;
+}
+
+.days-grid .row {
+  display: flex;
+  flex: 1;
+  margin: 0;
+  border-bottom: 1px solid #f1f5f9;
+  min-height: 140px;
+}
+
+.days-grid .row:last-child {
+  border-bottom: none;
+}
+
+/* Day Cell Column - Ensure proper sizing */
+.days-grid .col {
+  flex: 1;
+  min-width: calc(100% / 7);
+  max-width: calc(100% / 7);
+  padding: 0 !important;
+  border-right: 1px solid #f1f5f9;
+  position: relative;
+  transition: background-color 0.2s ease;
+}
+
+.days-grid .col:hover {
+  background-color: #f8fafc;
+}
+
+/* Remove border from last column in each row */
+.days-grid .col:nth-child(7n) {
+  border-right: none;
+}
+
+/* Day Cell Styling */
+.day-cell {
+  height: 100%;
+  padding: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.day-cell:hover {
+  background-color: #f8f9fa;
+  transform: translateY(-2px);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.day-cell.today {
+  background-color: #e3f2fd;
+  border-left: 4px solid #2196F3;
+}
+
+.day-cell.bg-light {
+  background-color: #f9f9f9 !important;
+}
+
+/* Day Number */
+.day-number {
+  font-weight: bold;
+  font-size: 1.1rem;
+  text-align: right;
+}
+
+.day-number .badge {
+  min-width: 30px;
+  text-align: center;
+}
+
+/* Appointments Container */
+.appointments {
+  margin-top: 5px;
+  max-height: 100px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.appointments::-webkit-scrollbar {
+  width: 4px;
+}
+
+.appointments::-webkit-scrollbar-thumb {
+  background-color: rgba(0,0,0,0.1);
+  border-radius: 2px;
+}
+
+/* Appointment Items */
+.appointment {
+  cursor: pointer;
+  transition: transform 0.2s, opacity 0.2s;
+  font-size: 0.75rem;
+  margin-bottom: 3px !important;
+  padding: 4px 6px !important;
+  border-radius: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.appointment:hover {
+  transform: scale(1.02);
+  opacity: 0.9;
+}
+
+.appointment-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.appointment-desc {
+  opacity: 0.9;
+  font-size: 0.7rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Add Appointment Button */
+.add-appointment {
+  margin-top: 10px;
+  text-align: center;
+}
+
+.add-appointment .btn {
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+.day-cell:hover .add-appointment .btn {
+  opacity: 1;
+}
+
+/* Weekday Headers */
+.weekdays {
+  margin-bottom: 10px;
+}
+
+.weekday-header {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #6c757d;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 12px 5px !important;
+}
+
+/* Stats Cards */
+.stats-card .card {
+  border: none;
+  border-radius: 8px;
+  transition: transform 0.2s;
+}
+
+.stats-card .card:hover {
+  transform: translateY(-5px);
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .calendar-container {
+    padding: 15px;
+  }
+
+  .days-grid .row {
+    min-height: 120px;
+  }
+}
+
+@media (max-width: 768px) {
+  .calendar-container {
+    padding: 10px;
+  }
+
+  .days-grid .row {
+    min-height: 100px;
+  }
+
+  .day-cell {
+    padding: 5px !important;
+  }
+
+  .appointment {
+    padding: 2px 4px !important;
+    font-size: 0.7rem;
+  }
+
+  .day-number {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .days-grid .row {
+    min-height: 80px;
+  }
+
+  .appointment {
+    display: none; /* Hide appointments on very small screens */
+  }
+
+  .add-appointment .btn {
+    display: none;
+  }
+}
+
+/* Loading State */
+.loading-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 400px;
+}
+
+.loading-state .spinner-border {
+  width: 3rem;
+  height: 3rem;
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 40px;
+  color: #6c757d;
+}
+
+.empty-state i {
+  font-size: 48px;
+  margin-bottom: 20px;
+  opacity: 0.5;
+}

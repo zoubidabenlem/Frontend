@@ -1,0 +1,24 @@
+<div
+  class="day-cell border h-100 p-2"
+  [class.bg-light]="!day.isCurrentMonth"
+  [class.text-muted]="!day.isCurrentMonth"
+  [class.today]="day.isToday"
+  [class.selected]="day.isSelected">
+
+  <div class="day-number mb-2">
+    <span class="badge" [class.bg-primary]="day.isToday">
+      {{ day.date | date:'d' }}
+    </span>
+  </div>
+
+  <div class="appointments">
+    <div
+      *ngFor="let appointment of day.appointments"
+      class="appointment mb-1 p-1 rounded small"
+      [style.background-color]="appointment.colorCode || '#2C87F2'"
+      [style.color]="getContrastColor(appointment.colorCode)"
+      (click)="viewAppointment(appointment)">
+      {{ appointment.title }}
+    </div>
+  </div>
+</div>

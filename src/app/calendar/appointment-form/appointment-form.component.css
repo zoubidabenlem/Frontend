@@ -1,0 +1,23 @@
+.modal.show {
+  display: block;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-backdrop.show {
+  opacity: 0.5;
+}
+
+.form-control-color {
+  height: 38px;
+  padding: 2px;
+}
+
+.btn.rounded-circle {
+  border: 2px solid transparent;
+  transition: all 0.2s;
+}
+
+.btn.rounded-circle:hover {
+  transform: scale(1.1);
+  border-color: #000;
+}
